@@ -4,10 +4,17 @@ export interface ProjectChart {
   caption: string;
 }
 
+export type ProjectCategory =
+  | 'Security & DFIR'
+  | 'AI / ML'
+  | 'IoT & Hardware'
+  | 'Web & Software';
+
 export interface FeaturedProject {
   id: string;
   title: string;
   tag: string;
+  category: ProjectCategory;
   summary: string;
   metric: string;
   bullets: string[];
@@ -20,6 +27,7 @@ export interface FeaturedProject {
 export interface MoreProject {
   id: string;
   title: string;
+  category: ProjectCategory;
   summary: string;
   repoUrl?: string;
 }
@@ -28,6 +36,7 @@ export interface ReportItem {
   id: string;
   title: string;
   type: string;
+  ext: 'PDF' | 'DOCX' | 'PPTX';
   href: string;
   isNotebook?: boolean;
 }
@@ -37,19 +46,41 @@ export interface ExperienceItem {
   organization: string;
   role: string;
   period: string;
+  location: string;
   summary: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  skills: string[];
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+}
+
+export interface MilestoneItem {
+  title: string;
+  detail: string;
 }
 
 export const portfolioData = {
   profile: {
     name: 'Pratibha Kumari',
+    brand: 'Pratibha',
     subtitle: 'Cybersecurity & DFIR | B.Tech CSE, Rashtriya Raksha University',
     intro:
       'Building deterministic forensics tools, ML-based threat detectors, and tamper-evident hardware systems.',
+    aboutNarrative:
+      'I am pursuing a B.Tech in Computer Science & Engineering (Cyber Security) at Rashtriya Raksha University, Gandhinagar (2025–2028), following a Diploma in CSE from Govt. Women’s Polytechnic, Muzaffarpur (8.89 CGPA). My work bridges Digital Forensics & Incident Response (DFIR) at VicyTech, ML-driven threat detection pipelines developed during my AI & ML internship at IICT New Delhi, and tamper-evident embedded security systems for national hackathons.',
     links: {
       github: 'https://github.com/Pratibh-kumari',
       linkedin: 'https://www.linkedin.com/in/pra169542bb/',
       tryhackme: 'https://tryhackme.com/p/ANUPAMSAH7072',
+      featuredPost: 'https://www.linkedin.com/feed/update/urn:li:share:7443700798217203713/',
+      existingPortfolio: 'https://pratibhaportfolio-six.vercel.app',
     },
     highlights: [
       'TryHackMe Top 15%',
@@ -64,6 +95,7 @@ export const portfolioData = {
       id: 'forensiq',
       title: 'ForensiQ',
       tag: 'DFIR · Python',
+      category: 'Security & DFIR',
       summary: 'Deterministic image forensics, steganography & 7-stage CTF toolkit.',
       metric: '7-Stage Pipeline',
       bullets: [
@@ -76,6 +108,7 @@ export const portfolioData = {
       id: 'threatlens-ai',
       title: 'ThreatLens AI',
       tag: 'Malware · ML',
+      category: 'Security & DFIR',
       summary:
         'PE malware classification & threat detection combining YARA, VirusTotal & LightGBM.',
       metric: '99.77% accuracy',
@@ -90,6 +123,7 @@ export const portfolioData = {
       id: 'phishing-detection',
       title: 'Phishing Email Detection',
       tag: 'IICT · NLP',
+      category: 'AI / ML',
       summary: '53,964 emails analyzed with TF-IDF + structural signals.',
       metric: '98.23% acc',
       bullets: [
@@ -115,6 +149,7 @@ export const portfolioData = {
       id: 'fake-news-detection',
       title: 'Fake News Detection',
       tag: 'IICT · NLP',
+      category: 'AI / ML',
       summary: 'End-to-end ISOT classification benchmark on 39,105 articles.',
       metric: '99.58% acc',
       bullets: [
@@ -150,6 +185,7 @@ export const portfolioData = {
       id: 'armourtrack',
       title: 'ArmourTrack',
       tag: "CRAFTHON '26 · 1st Runner-Up",
+      category: 'IoT & Hardware',
       summary: 'Tamper-evident ESP32 asset ledger with RFID, GPS & RSA-signed QR.',
       metric: '484 Participants',
       bullets: [
@@ -161,6 +197,7 @@ export const portfolioData = {
       id: 'trishuli',
       title: 'Trishuli',
       tag: "SIH '26 · Top 10",
+      category: 'IoT & Hardware',
       summary: 'Low-cost ESP8266 mesh mine-subsidence early warning system.',
       metric: '~₹1,100/node',
       bullets: [
@@ -177,41 +214,48 @@ export const portfolioData = {
     {
       id: 'secure-pos',
       title: 'Secure POS',
+      category: 'Security & DFIR',
       summary: 'Hardware-hardened payment terminal security prototype.',
     },
     {
       id: 'vault-sos',
       title: 'Vault-SOS',
+      category: 'IoT & Hardware',
       summary: 'Offline ESP8266 SOS node with anti-DDoS.',
       repoUrl: 'https://github.com/Pratibh-kumari/-Vault-SOS',
     },
     {
       id: 'smart-gate',
       title: 'Smart Gate',
+      category: 'Web & Software',
       summary: 'QR-based campus visitor approval and dashboard.',
       repoUrl: 'https://github.com/Pratibh-kumari/Smart-gate',
     },
     {
       id: 'travelio',
       title: 'Travelio',
+      category: 'AI / ML',
       summary: 'Multilingual AI transport assistant and chatbot.',
       repoUrl: 'https://github.com/Pratibh-kumari/Travelio',
     },
     {
       id: 'greenwave',
       title: 'GreenWave',
+      category: 'IoT & Hardware',
       summary: 'Vision-guided emergency vehicle traffic corridor.',
       repoUrl: 'https://github.com/Pratibh-kumari/GreenWave',
     },
     {
       id: 'drug-toxicity',
       title: 'Drug Toxicity',
+      category: 'AI / ML',
       summary: 'Molecular descriptor ML toxicity prediction pipeline.',
       repoUrl: 'https://github.com/Pratibh-kumari/Drug-Toxicity-Predictor-AI',
     },
     {
       id: 'library-management',
       title: 'Library Management',
+      category: 'Web & Software',
       summary: 'Java desktop GUI for library inventory CRUD.',
       repoUrl: 'https://github.com/Pratibh-kumari/Library-_management',
     },
@@ -221,38 +265,44 @@ export const portfolioData = {
     {
       id: 'threatlens-report',
       title: 'ThreatLens AI IEEE Report',
-      type: 'IEEE Report · DOCX',
+      type: 'IEEE Technical Report',
+      ext: 'DOCX',
       href: '/reports/ThreatLens_AI_IEEE_Report.docx',
     },
     {
       id: 'phishing-report',
       title: 'Phishing Email Detection IEEE Report',
-      type: 'IEEE Report · PDF',
+      type: 'IEEE Research Report',
+      ext: 'PDF',
       href: '/reports/IEEE_Phishing_Detection_Report.pdf',
     },
     {
       id: 'fake-news-report',
-      title: 'Fake News Detection Report',
-      type: 'Project Report · PDF',
+      title: 'Fake News Detection Project Report',
+      type: 'IICT Internship Report',
+      ext: 'PDF',
       href: '/reports/Fake_News_Detection_Project_Report.pdf',
     },
     {
       id: 'trishuli-deck',
       title: 'Trishuli BOM & Feasibility Deck',
-      type: 'Presentation · PPTX',
+      type: 'SIH 2026 Architecture & BOM',
+      ext: 'PPTX',
       href: '/reports/Trishuli_BOM_and_Feasibility_Combined.pptx',
     },
     {
       id: 'phishing-notebook',
       title: 'Phishing Detection Colab Notebook',
-      type: 'Notebook Export · PDF',
+      type: 'Model Training Export',
+      ext: 'PDF',
       href: '/reports/Phishing_Detection_Notebook.pdf',
       isNotebook: true,
     },
     {
       id: 'fake-news-notebook',
       title: 'Fake News Detection Colab Notebook',
-      type: 'Notebook Export · PDF',
+      type: 'Model Training Export',
+      ext: 'PDF',
       href: '/reports/Fake_News_Notebook.pdf',
       isNotebook: true,
     },
@@ -264,6 +314,7 @@ export const portfolioData = {
       organization: 'VicyTech',
       role: 'Cybersecurity Analyst Intern (DFIR)',
       period: 'Aug 2026 – Feb 2027',
+      location: 'Remote / Gandhinagar',
       summary:
         'Digital forensics triage, IOC correlation, and incident investigation workflows.',
     },
@@ -272,14 +323,16 @@ export const portfolioData = {
       organization: 'IICT, New Delhi',
       role: 'AI & ML Intern',
       period: 'Jun – Jul 2026',
+      location: 'New Delhi',
       summary:
-        'Built and benchmarked NLP phishing and fake-news detection pipelines with IEEE reporting.',
+        'Built and benchmarked NLP phishing (98.23%) and fake-news (99.58%) detection pipelines with IEEE reporting.',
     },
     {
       id: 'infosys',
       organization: 'Infosys Springboard 7.0',
       role: 'AI/ML Intern (Selected, pending verification)',
       period: 'Oct 2026',
+      location: 'Batch 5',
       summary:
         'Selected for Batch 5 AI/ML internship track following foundational coursework.',
     },
@@ -300,19 +353,92 @@ export const portfolioData = {
     },
   ],
 
-  coreSkills: [
-    'Digital Forensics (DFIR)',
-    'IOC Triage',
-    'YARA',
-    'Wireshark',
-    'Burp Suite',
-    'Nmap',
-    'Python',
-    'LightGBM',
-    'Scikit-learn',
-    'TF-IDF / NLP',
-    'ESP32 / ESP8266',
-    'Linux',
-    'Git',
-  ],
+  skillGroups: [
+    {
+      id: 'dfir',
+      title: 'Cybersecurity & DFIR',
+      skills: [
+        'Digital Forensics (DFIR)',
+        'IOC Triage',
+        'YARA Rules',
+        'Wireshark',
+        'Burp Suite',
+        'Nmap',
+        'OWASP ZAP',
+        'OSINT',
+      ],
+    },
+    {
+      id: 'aiml',
+      title: 'AI / Machine Learning',
+      skills: [
+        'LightGBM',
+        'Scikit-learn',
+        'TF-IDF & NLP',
+        'Pandas & NumPy',
+        'Matplotlib',
+        'SHAP',
+        'RDKit',
+      ],
+    },
+    {
+      id: 'dev',
+      title: 'Programming & Web',
+      skills: ['Python', 'C', 'Java', 'TypeScript', 'React', 'FastAPI', 'SQL', 'Git'],
+    },
+    {
+      id: 'hardware',
+      title: 'Hardware, Systems & OT',
+      skills: [
+        'Linux & Windows',
+        'TCP/IP & DNS',
+        'Cisco Packet Tracer',
+        'ESP32 / ESP8266',
+        'RFID / GPS / LoRa',
+        'OT / ICS Basics',
+      ],
+    },
+  ] satisfies SkillGroup[],
+
+  certifications: [
+    { title: 'Cybersecurity: Ethical Hacking Workshop', issuer: 'IIT Gandhinagar · 2026' },
+    {
+      title: 'Cybersecurity Essentials & Intro to Cybersecurity',
+      issuer: 'Cisco Networking Academy',
+    },
+    {
+      title: 'IT Essentials & Intro to Packet Tracer',
+      issuer: 'Cisco Networking Academy',
+    },
+    { title: 'Summer Internship in AI & ML', issuer: 'IICT, New Delhi · Jul 2026' },
+    { title: 'AI, Generative AI & Deep Learning', issuer: 'Infosys Springboard · 2026' },
+    { title: 'Industrial Automation & DBMS', issuer: 'IIT Patna / Scaler · 2025' },
+  ] satisfies CertificationItem[],
+
+  milestones: [
+    {
+      title: '1st Runner-Up · CRAFTHON 2026',
+      detail: 'IEEE-sponsored event · ArmourTrack · 484 participants',
+    },
+    {
+      title: 'Top 10 Finalist · SIH 2026 (PS 26025)',
+      detail: 'Trishuli mine-subsidence early warning · ~400 participants',
+    },
+    {
+      title: "3rd Rank · HackTheSpring'26",
+      detail: 'GEC Gandhinagar · Secure POS System · 80 teams',
+    },
+    {
+      title: 'National Showcase · Bharat Mandapam',
+      detail: 'GreenWave emergency traffic corridor · 2026',
+    },
+    {
+      title: 'Winner · Smart Bihar Hackathon',
+      detail: 'State-level hackathon winner · 2024',
+    },
+    {
+      title: 'TryHackMe Top 15%',
+      detail: '30 rooms completed across SOC, DFIR & Red/Blue labs',
+    },
+  ] satisfies MilestoneItem[],
 };

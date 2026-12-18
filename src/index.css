@@ -1,33 +1,169 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+:root,
+:root[data-theme="dark"] {
+  --bg-primary: #000000;
+  --bg-surface: #070d09;
+  --bg-surface-elevated: #040805;
+  --bg-surface-subtle: #0c1610;
+  --border-subtle: #16291d;
+  --border-control: #223f2c;
+  --border-hover: #22c55e;
+
+  --text-heading: #ffffff;
+  --text-secondary: #f1f5f9;
+  --text-muted: #9ca3af;
+
+  --accent: #22c55e;
+  --accent-hover: #4ade80;
+  --accent-contrast: #000000;
+  --accent-light: rgba(34, 197, 94, 0.12);
+  --accent-border: rgba(34, 197, 94, 0.35);
+
+  --nav-bg: rgba(0, 0, 0, 0.86);
+  --nav-border: rgba(22, 41, 29, 0.92);
+  --card-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.8);
+  --card-shadow-hover: 0 16px 36px -8px rgba(34, 197, 94, 0.16), 0 0 0 1px rgba(34, 197, 94, 0.3);
+
+  --badge-pdf-bg: rgba(239, 68, 68, 0.14);
+  --badge-pdf-text: #fca5a5;
+  --badge-pdf-border: rgba(239, 68, 68, 0.35);
+
+  --badge-pptx-bg: rgba(245, 158, 11, 0.14);
+  --badge-pptx-text: #fcd34d;
+  --badge-pptx-border: rgba(245, 158, 11, 0.35);
+
+  --badge-docx-bg: rgba(59, 130, 246, 0.14);
+  --badge-docx-text: #93c5fd;
+  --badge-docx-border: rgba(59, 130, 246, 0.35);
+}
+
+:root[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-surface-subtle: #f1f5f9;
+  --border-subtle: #cbd5e1;
+  --border-control: #64748b;
+  --border-hover: #0369a1;
+
+  --text-heading: #020617;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+
+  --accent: #0369a1;
+  --accent-hover: #075985;
+  --accent-contrast: #ffffff;
+  --accent-light: #e0f2fe;
+  --accent-border: #7dd3fc;
+
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --nav-border: rgba(203, 213, 225, 0.95);
+  --card-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.07), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  --card-shadow-hover: 0 14px 28px -6px rgba(3, 105, 161, 0.14), 0 0 0 1px rgba(3, 105, 161, 0.25);
+
+  --badge-pdf-bg: #fef2f2;
+  --badge-pdf-text: #b91c1c;
+  --badge-pdf-border: #fecaca;
+
+  --badge-pptx-bg: #fffbeb;
+  --badge-pptx-text: #b45309;
+  --badge-pptx-border: #fde68a;
+
+  --badge-docx-bg: #eff6ff;
+  --badge-docx-text: #1d4ed8;
+  --badge-docx-border: #bfdbfe;
 }
 
 @layer base {
   html {
-    background-color: #0b0f17;
-    color: #e2e8f0;
-    font-family: var(--font-sans);
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
+    font-family: "Poppins", "Inter", sans-serif;
+    color: var(--text-heading);
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.45s ease-out both;
+.highlight {
+  color: var(--accent);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  border-radius: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-heading);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+  border-radius: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-hover);
+}
+
+.icon-control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 0.5rem;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.icon-control-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--accent);
 }

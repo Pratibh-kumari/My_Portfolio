@@ -5,9 +5,15 @@ export function Footer() {
   const { profile } = portfolioData;
 
   return (
-    <footer className="border-t border-slate-800/60 py-10">
-      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center">
-        <p className="text-xs text-slate-500">
+    <footer
+      className="border-t py-8"
+      style={{
+        backgroundColor: 'var(--bg-surface-elevated)',
+        borderColor: 'var(--border-subtle)',
+      }}
+    >
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
           &copy; {new Date().getFullYear()} {profile.name}
         </p>
 
@@ -17,7 +23,8 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="text-slate-400 transition-colors hover:text-teal-300"
+            className="transition-colors hover:opacity-80"
+            style={{ color: 'var(--text-muted)' }}
           >
             <Github className="h-4 w-4" />
           </a>
@@ -26,7 +33,8 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="text-slate-400 transition-colors hover:text-teal-300"
+            className="transition-colors hover:opacity-80"
+            style={{ color: 'var(--text-muted)' }}
           >
             <Linkedin className="h-4 w-4" />
           </a>
@@ -35,7 +43,8 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="TryHackMe"
-            className="text-slate-400 transition-colors hover:text-teal-300"
+            className="transition-colors hover:opacity-80"
+            style={{ color: 'var(--text-muted)' }}
           >
             <Shield className="h-4 w-4" />
           </a>
