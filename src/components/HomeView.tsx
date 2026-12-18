@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, FileText, FolderKanban, UserCheck } from 'lucide-react';
 import { portfolioData, type FeaturedProject } from '../data/portfolio';
 import type { PageRoute } from '../types/nav';
+import { HighlightsGallery } from './HighlightsGallery';
 
 interface HomeViewProps {
   onNavigate: (page: PageRoute) => void;
@@ -183,6 +184,8 @@ export function HomeView({ onNavigate, onSelectProject }: HomeViewProps) {
           ))}
         </div>
       </section>
+
+      <HighlightsGallery />
     </div>
   );
 }

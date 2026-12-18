@@ -64,6 +64,8 @@ export interface CertificationItem {
 export interface MilestoneItem {
   title: string;
   detail: string;
+  badge: string;
+  image?: string;
 }
 
 export const portfolioData = {
@@ -417,28 +419,47 @@ export const portfolioData = {
 
   milestones: [
     {
-      title: '1st Runner-Up · CRAFTHON 2026',
-      detail: 'IEEE-sponsored event · ArmourTrack · 484 participants',
+      title: '1st Runner-Up (484 Participants) for ArmourTrack • IEEE CRAFTHON 2026',
+      detail: 'Tamper-evident ESP32 asset custody system with RFID, GPS & RSA-signed QR.',
+      badge: 'CRAFTHON 2026',
     },
     {
-      title: 'Top 10 Finalist · SIH 2026 (PS 26025)',
-      detail: 'Trishuli mine-subsidence early warning · ~400 participants',
+      title: 'SIH 2026 Top 10 Finalist (~400 Participants) • Trishuli Early Warning',
+      detail: 'Low-cost ESP8266 mesh mine-subsidence monitoring system (~₹1,100/node).',
+      badge: 'SIH 2026 · PS 26025',
     },
     {
-      title: "3rd Rank · HackTheSpring'26",
-      detail: 'GEC Gandhinagar · Secure POS System · 80 teams',
+      title: "HackTheSpring '26 • 3rd Rank (80 Teams) at GEC Gandhinagar",
+      detail: 'Secure POS System — hardware-hardened payment terminal prototype.',
+      badge: '3RD RANK · 2026',
     },
     {
-      title: 'National Showcase · Bharat Mandapam',
-      detail: 'GreenWave emergency traffic corridor · 2026',
+      title: 'National Showcase Selection • GreenWave at Bharat Mandapam (2026)',
+      detail: 'AI-driven emergency traffic corridor using computer vision & IoT.',
+      badge: 'BHARAT MANDAPAM',
     },
     {
-      title: 'Winner · Smart Bihar Hackathon',
-      detail: 'State-level hackathon winner · 2024',
+      title: 'Fake News Detection • 99.58% Accuracy (F1 = 0.996) at IICT New Delhi',
+      detail: 'Random Forest benchmark across 39,105 cleaned ISOT articles.',
+      badge: 'IICT · NLP',
+      image: '/assets/fake-news/model_comparison.webp',
     },
     {
-      title: 'TryHackMe Top 15%',
-      detail: '30 rooms completed across SOC, DFIR & Red/Blue labs',
+      title: 'Phishing Email Detection • 98.23% Accuracy (F1 = 0.983) at IICT',
+      detail: 'TF-IDF + 6 structural features evaluated on 53,964 emails.',
+      badge: 'IICT · IEEE REPORT',
+      image: '/assets/phishing-detection/confusion_matrices.webp',
+    },
+    {
+      title: 'Winner • Smart Bihar Hackathon 2024',
+      detail: 'State-level hackathon winner for applied civic engineering.',
+      badge: 'WINNER · 2024',
+    },
+    {
+      title: 'TryHackMe Top 15% • 30 Rooms Completed (SOC, DFIR & Red/Blue Labs)',
+      detail: 'Continuous hands-on practice across digital forensics and network security.',
+      badge: 'TRYHACKME TOP 15%',
+      image: '/assets/profile-photo.jpg',
     },
   ] satisfies MilestoneItem[],
 };

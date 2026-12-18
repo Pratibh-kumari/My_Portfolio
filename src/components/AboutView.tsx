@@ -1,5 +1,6 @@
-import { Award, BadgeCheck, Briefcase, Cpu, GraduationCap } from 'lucide-react';
+import { BadgeCheck, Briefcase, Cpu, GraduationCap } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import { HighlightsGallery } from './HighlightsGallery';
 
 export function AboutView() {
   const {
@@ -9,7 +10,6 @@ export function AboutView() {
     ctfStrip,
     skillGroups,
     certifications,
-    milestones,
   } = portfolioData;
 
   return (
@@ -181,29 +181,7 @@ export function AboutView() {
         </div>
       </section>
 
-      {/* Highlights & Milestones */}
-      <section className="mt-14 border-t pt-12" style={{ borderColor: 'var(--border-subtle)' }}>
-        <p className="font-mono-tech highlight text-xs uppercase tracking-widest">
-          Recognition
-        </p>
-        <h2 className="mt-1 flex items-center gap-2 text-2xl font-bold tracking-tight">
-          <Award className="h-5 w-5 highlight" />
-          Highlights &amp; Milestones
-        </h2>
-
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {milestones.map((m) => (
-            <div key={m.title} className="surface-card rounded-xl p-4">
-              <div className="text-sm font-bold" style={{ color: 'var(--text-heading)' }}>
-                {m.title}
-              </div>
-              <div className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-                {m.detail}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <HighlightsGallery />
     </div>
   );
 }
