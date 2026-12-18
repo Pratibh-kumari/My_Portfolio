@@ -1,8 +1,13 @@
-import { BadgeCheck, Briefcase, Cpu, GraduationCap } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Briefcase, Cpu, FileText, GraduationCap } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { HighlightsGallery } from './HighlightsGallery';
+import type { PageRoute } from '../types/nav';
 
-export function AboutView() {
+interface AboutViewProps {
+  onNavigate?: (page: PageRoute) => void;
+}
+
+export function AboutView({ onNavigate }: AboutViewProps) {
   const {
     profile,
     education,
@@ -14,13 +19,14 @@ export function AboutView() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-14 lg:px-12">
-      {/* 02 / Background — About & Experience */}
+      {/* 01 / Background — About & Experience */}
       <section className="py-4 sm:py-6">
         <p className="font-mono-tech highlight mb-2 text-xs uppercase tracking-widest">
-          02 / Background
+          01 / Background
         </p>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-          About &amp; Experience
+        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+          {profile.name}
+          <span className="highlight">.</span>
         </h1>
         <p className="font-mono-tech mt-2 text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
           DFIR &rarr; ML Threat Detection &rarr; Tamper-Evident Hardware
@@ -32,6 +38,27 @@ export function AboutView() {
         >
           {profile.aboutNarrative}
         </p>
+
+        {onNavigate && (
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('projects')}
+              className="btn-primary text-sm"
+            >
+              Explore Projects
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('vault')}
+              className="btn-secondary text-sm"
+            >
+              <FileText className="h-4 w-4" />
+              Reports &amp; Vault
+            </button>
+          </div>
+        )}
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="surface-card rounded-xl p-5">

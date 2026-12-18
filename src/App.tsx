@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import type { FeaturedProject } from './data/portfolio';
 import type { PageRoute } from './types/nav';
 import { Navbar } from './components/Navbar';
-import { HomeView } from './components/HomeView';
 import { AboutView } from './components/AboutView';
 import { ProjectsView } from './components/ProjectsView';
 import { VaultView } from './components/VaultView';
@@ -13,7 +12,6 @@ import { Footer } from './components/Footer';
 
 function getInitialRoute(): PageRoute {
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-  if (path === '/about') return 'about';
   if (path === '/projects') return 'projects';
   if (path === '/vault') return 'vault';
   if (path === '/contact') return 'contact';
@@ -88,10 +86,8 @@ export function App() {
       />
 
       <main className="flex-1">
-        {activePage === 'home' && (
-          <HomeView onNavigate={navigate} onSelectProject={setSelectedProject} />
-        )}
-        {activePage === 'about' && <AboutView />}
+        {activePage === 'home' && <AboutView onNavigate={navigate} />}
+        {activePage === 'about' && <AboutView onNavigate={navigate} />}
         {activePage === 'projects' && (
           <ProjectsView onSelectProject={setSelectedProject} />
         )}

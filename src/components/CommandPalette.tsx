@@ -36,8 +36,7 @@ export function CommandPalette({
   }, [open]);
 
   const pages: { id: PageRoute; label: string; hint: string }[] = [
-    { id: 'home', label: 'Home', hint: 'Overview & highlights' },
-    { id: 'about', label: 'About & Experience', hint: 'Background, skills & milestones' },
+    { id: 'home', label: 'Home & Background', hint: 'Experience, education, skills & highlights' },
     { id: 'projects', label: 'Projects', hint: 'Case studies & archive' },
     { id: 'vault', label: 'Vault', hint: 'IEEE reports & decks' },
     { id: 'contact', label: 'Contact', hint: 'LinkedIn, GitHub & TryHackMe' },

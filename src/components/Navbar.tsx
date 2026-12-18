@@ -13,7 +13,6 @@ interface NavbarProps {
 
 const NAV_ITEMS: { id: PageRoute; label: string }[] = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'vault', label: 'Vault' },
   { id: 'contact', label: 'Contact' },
