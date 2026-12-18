@@ -1,123 +1,126 @@
 import { useState } from 'react';
-import { ArrowUpRight, ExternalLink, FolderSearch } from 'lucide-react';
-import type { CaseStudy } from '../data/portfolio';
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { portfolioData, type FeaturedProject } from '../data/portfolio';
 import { CaseStudyModal } from './CaseStudyModal';
 
-interface CaseStudiesProps {
-  caseStudies: CaseStudy[];
-}
-
-export function CaseStudies({ caseStudies }: CaseStudiesProps) {
-  const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
+export function CaseStudies() {
+  const { featuredProjects, moreProjects } = portfolioData;
+  const [selected, setSelected] = useState<FeaturedProject | null>(null);
+  const [showMore, setShowMore] = useState(false);
 
   return (
-    <section id="case-studies" className="border-b border-slate-800/80 py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs font-semibold tracking-widest text-emerald-400 uppercase">
-              01 // Featured Investigations &amp; Systems
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">
-              Featured Case Studies
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-slate-400">
-            Select any investigation to inspect the problem statement, architecture pipeline,
-            evaluation metrics, IOC tags, and visual artifacts.
+    <section id="projects" className="py-16 sm:py-20">
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="mb-10">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-100">
+            Selected Projects
+          </h2>
+          <p className="mt-1.5 text-sm text-slate-400">
+            Digital forensics, ML threat detection, and hardware security systems.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((study) => {
-            const primaryMetric = study.metrics?.[0];
-            return (
-              <article
-                key={study.id}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0f172a]/70 p-6 transition-all hover:-translate-y-0.5 hover:border-emerald-500/40 hover:bg-[#0f172a]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                    <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-cyan-300">
-                      {study.category}
-                    </span>
-                    <span className="text-emerald-300">{study.badge}</span>
-                  </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.map((project) => (
+            <article
+              key={project.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-800/70 bg-[#161b24]/70 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-700 hover:bg-[#161b24]"
+            >
+              <div>
+                <p className="text-xs font-medium text-teal-300/90">{project.tag}</p>
+                <h3 className="mt-1.5 text-lg font-semibold text-slate-100">
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  {project.summary}
+                </p>
+              </div>
 
-                  <h3 className="mt-4 text-xl font-bold tracking-tight text-slate-100 group-hover:text-emerald-300 transition-colors">
-                    {study.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs text-slate-400">{study.subtitle}</p>
-
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-300">
-                    {study.summary}
-                  </p>
-
-                  {primaryMetric && (
-                    <div className="mt-4 inline-flex items-baseline gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5">
-                      <span className="font-mono text-sm font-bold text-emerald-400">
-                        {primaryMetric.value}
-                      </span>
-                      <span className="font-mono text-[11px] text-emerald-200/80">
-                        {primaryMetric.label}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {study.techStack.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded border border-slate-800 bg-slate-900/90 px-2 py-0.5 font-mono text-[11px] text-slate-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {study.techStack.length > 4 && (
-                      <span className="rounded border border-slate-800 bg-slate-900/90 px-2 py-0.5 font-mono text-[11px] text-slate-400">
-                        +{study.techStack.length - 4}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-slate-800/80 pt-4">
+              <div className="mt-6">
+                <p className="text-xs font-medium text-slate-300">{project.metric}</p>
+                <div className="mt-3 flex items-center gap-4 border-t border-slate-800/70 pt-3.5 text-xs font-medium">
                   <button
                     type="button"
-                    onClick={() => setSelectedStudy(study)}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
+                    onClick={() => setSelected(project)}
+                    className="text-teal-300 transition-colors hover:text-teal-200"
                   >
-                    <FolderSearch className="h-3.5 w-3.5" />
-                    Inspect Case Study
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    Case Study
                   </button>
 
-                  {study.repoUrl ? (
+                  {project.repoUrl && (
                     <a
-                      href={study.repoUrl}
+                      href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Open ${study.title} repository`}
-                      className="inline-flex items-center gap-1 font-mono text-xs text-slate-400 transition-colors hover:text-cyan-300"
+                      className="inline-flex items-center gap-0.5 text-slate-400 transition-colors hover:text-slate-200"
                     >
                       Repo
-                      <ExternalLink className="h-3 w-3" />
+                      <ArrowUpRight className="h-3 w-3" />
                     </a>
-                  ) : (
-                    study.reportNote && (
-                      <span className="font-mono text-[11px] text-slate-500">
-                        {study.reportNote}
-                      </span>
-                    )
+                  )}
+
+                  {!project.repoUrl && project.reportUrl && (
+                    <a
+                      href={project.reportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 text-slate-400 transition-colors hover:text-slate-200"
+                    >
+                      {project.reportLabel ?? 'Report'}
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
                   )}
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8">
+          <button
+            type="button"
+            onClick={() => setShowMore((prev) => !prev)}
+            aria-expanded={showMore}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-teal-300"
+          >
+            <span>More projects ({moreProjects.length})</span>
+            {showMore ? (
+              <ChevronDown className="h-4 w-4 rotate-180 transition-transform" />
+            ) : (
+              <ArrowRight className="h-4 w-4 transition-transform" />
+            )}
+          </button>
+
+          {showMore && (
+            <ul className="mt-4 divide-y divide-slate-800/60 rounded-xl border border-slate-800/60 bg-[#161b24]/40 px-5">
+              {moreProjects.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center"
+                >
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                    <span className="text-sm font-medium text-slate-200">{item.title}</span>
+                    <span className="text-xs text-slate-400">{item.summary}</span>
+                  </div>
+                  {item.repoUrl && (
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-teal-300 transition-colors hover:text-teal-200"
+                    >
+                      GitHub
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
 
-      <CaseStudyModal study={selectedStudy} onClose={() => setSelectedStudy(null)} />
+      <CaseStudyModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

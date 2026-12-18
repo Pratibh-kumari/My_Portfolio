@@ -1,47 +1,24 @@
 import { portfolioData } from './data/portfolio';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { MetricsStrip } from './components/MetricsStrip';
 import { CaseStudies } from './components/CaseStudies';
-import { ProjectArchive } from './components/ProjectArchive';
-import { WorkReport } from './components/WorkReport';
+import { ReportsSection } from './components/ReportsSection';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
-import { SkillsMatrix } from './components/SkillsMatrix';
-import { CredentialsSection } from './components/CredentialsSection';
+import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 
 export function App() {
-  const {
-    profile,
-    keyMetrics,
-    caseStudies,
-    archiveProjects,
-    experience,
-    ctfActivity,
-    skillGroups,
-    education,
-    achievements,
-    certifications,
-  } = portfolioData;
-
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-200">
-      <Navbar profile={profile} />
+    <div className="min-h-screen bg-[#0b0f17] text-slate-200">
+      <Navbar name={portfolioData.profile.name} />
       <main>
-        <Hero profile={profile} />
-        <MetricsStrip metrics={keyMetrics} />
-        <CaseStudies caseStudies={caseStudies} />
-        <ProjectArchive projects={archiveProjects} />
-        <WorkReport caseStudies={caseStudies} archiveProjects={archiveProjects} />
-        <ExperienceTimeline experiences={experience} ctfActivity={ctfActivity} />
-        <SkillsMatrix skillGroups={skillGroups} />
-        <CredentialsSection
-          education={education}
-          achievements={achievements}
-          certifications={certifications}
-        />
+        <Hero />
+        <CaseStudies />
+        <ReportsSection />
+        <ExperienceTimeline />
+        <AboutSection />
       </main>
-      <Footer profile={profile} />
+      <Footer />
     </div>
   );
 }
