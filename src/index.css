@@ -2,28 +2,28 @@
 
 :root,
 :root[data-theme="dark"] {
-  --bg-primary: #060d1f;
-  --bg-surface: #0b1630;
-  --bg-surface-elevated: #050a18;
-  --bg-surface-subtle: #112146;
-  --border-subtle: #1b315e;
-  --border-control: #294785;
-  --border-hover: #38bdf8;
+  --bg-primary: #0b111a;
+  --bg-surface: #111a27;
+  --bg-surface-elevated: #080d14;
+  --bg-surface-subtle: #182334;
+  --border-subtle: #1f2d42;
+  --border-control: #2d4059;
+  --border-hover: #2dd4bf;
 
   --text-heading: #f8fafc;
   --text-secondary: #e2e8f0;
   --text-muted: #94a3b8;
 
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --accent-contrast: #041024;
-  --accent-light: rgba(56, 189, 248, 0.14);
-  --accent-border: rgba(56, 189, 248, 0.38);
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-contrast: #042f2e;
+  --accent-light: rgba(45, 212, 191, 0.12);
+  --accent-border: rgba(45, 212, 191, 0.35);
 
-  --nav-bg: rgba(6, 13, 31, 0.88);
-  --nav-border: rgba(27, 49, 94, 0.92);
-  --card-shadow: 0 4px 20px -4px rgba(2, 6, 23, 0.75);
-  --card-shadow-hover: 0 16px 36px -8px rgba(56, 189, 248, 0.16), 0 0 0 1px rgba(56, 189, 248, 0.3);
+  --nav-bg: rgba(11, 17, 26, 0.88);
+  --nav-border: rgba(31, 45, 66, 0.92);
+  --card-shadow: 0 4px 20px -4px rgba(2, 6, 23, 0.7);
+  --card-shadow-hover: 0 16px 36px -8px rgba(45, 212, 191, 0.14), 0 0 0 1px rgba(45, 212, 191, 0.28);
 
   --badge-pdf-bg: rgba(239, 68, 68, 0.14);
   --badge-pdf-text: #fca5a5;
@@ -45,17 +45,17 @@
   --bg-surface-subtle: #f1f5f9;
   --border-subtle: #cbd5e1;
   --border-control: #64748b;
-  --border-hover: #1e40af;
+  --border-hover: #0f766e;
 
-  --text-heading: #0a1628;
+  --text-heading: #0f172a;
   --text-secondary: #1e293b;
   --text-muted: #475569;
 
-  --accent: #1e40af;
-  --accent-hover: #1e3a8a;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
   --accent-contrast: #ffffff;
-  --accent-light: #dbeafe;
-  --accent-border: #93c5fd;
+  --accent-light: #ccfbf1;
+  --accent-border: #5eead4;
 
   --nav-bg: rgba(255, 255, 255, 0.9);
   --nav-border: rgba(203, 213, 225, 0.95);
