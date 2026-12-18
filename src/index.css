@@ -2,26 +2,26 @@
 
 :root,
 :root[data-theme="dark"] {
-  --bg-primary: #0b111a;
-  --bg-surface: #111a27;
-  --bg-surface-elevated: #080d14;
-  --bg-surface-subtle: #182334;
-  --border-subtle: #1f2d42;
-  --border-control: #2d4059;
-  --border-hover: #2dd4bf;
+  --bg-primary: #0B0F17;
+  --bg-surface: #131A26;
+  --bg-surface-elevated: #080B12;
+  --bg-surface-subtle: #1A2333;
+  --border-subtle: #1E293B;
+  --border-control: #334155;
+  --border-hover: #2DD4BF;
 
-  --text-heading: #f8fafc;
-  --text-secondary: #e2e8f0;
-  --text-muted: #94a3b8;
+  --text-heading: #F1F5F9;
+  --text-secondary: #F1F5F9;
+  --text-muted: #94A3B8;
 
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
-  --accent-contrast: #042f2e;
+  --accent: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --accent-contrast: #0B0F17;
   --accent-light: rgba(45, 212, 191, 0.12);
   --accent-border: rgba(45, 212, 191, 0.35);
 
-  --nav-bg: rgba(11, 17, 26, 0.88);
-  --nav-border: rgba(31, 45, 66, 0.92);
+  --nav-bg: rgba(11, 15, 23, 0.88);
+  --nav-border: rgba(30, 41, 59, 0.92);
   --card-shadow: 0 4px 20px -4px rgba(2, 6, 23, 0.7);
   --card-shadow-hover: 0 16px 36px -8px rgba(45, 212, 191, 0.14), 0 0 0 1px rgba(45, 212, 191, 0.28);
 
