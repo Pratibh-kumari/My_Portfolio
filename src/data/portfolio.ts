@@ -344,14 +344,19 @@ export const portfolioData = {
 
   education: [
     {
-      degree: 'B.Tech CSE (Cybersecurity)',
+      degree: 'B.Tech. in CSE (Cybersecurity)',
       institution: 'Rashtriya Raksha University, Gandhinagar',
-      period: '2025 – 2028',
+      period: '7.05 SGPA · 2025 – 2028',
     },
     {
       degree: 'Diploma in Computer Science Engineering',
-      institution: "Govt. Women's Polytechnic, Muzaffarpur",
-      period: '8.89 CGPA',
+      institution: "Govt. Women's Polytechnic, Muzaffarpur, Bihar",
+      period: '8.89 CGPA · 2022 – 2025',
+    },
+    {
+      degree: 'Secondary School (Class X)',
+      institution: 'BSEB, Bihar',
+      period: '88% · 2022',
     },
   ],
 

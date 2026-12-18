@@ -33,18 +33,19 @@ export function AboutView() {
           {profile.aboutNarrative}
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="surface-card rounded-xl p-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider highlight">
               <GraduationCap className="h-4 w-4" />
-              Education
+              B.Tech CSE
             </div>
             <p className="mt-2 text-sm font-semibold" style={{ color: 'var(--text-heading)' }}>
               {education[0].degree}
             </p>
             <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-              {education[0].institution} ({education[0].period})
+              {education[0].institution}
             </p>
+            <p className="font-mono-tech mt-1 text-xs highlight">{education[0].period}</p>
           </div>
 
           <div className="surface-card rounded-xl p-5">
@@ -53,11 +54,26 @@ export function AboutView() {
               Diploma
             </div>
             <p className="mt-2 text-sm font-semibold" style={{ color: 'var(--text-heading)' }}>
-              {education[1].degree} &bull; {education[1].period}
+              {education[1].degree}
             </p>
             <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
               {education[1].institution}
             </p>
+            <p className="font-mono-tech mt-1 text-xs highlight">{education[1].period}</p>
+          </div>
+
+          <div className="surface-card rounded-xl p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider highlight">
+              <GraduationCap className="h-4 w-4" />
+              Schooling
+            </div>
+            <p className="mt-2 text-sm font-semibold" style={{ color: 'var(--text-heading)' }}>
+              {education[2].degree}
+            </p>
+            <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+              {education[2].institution}
+            </p>
+            <p className="font-mono-tech mt-1 text-xs highlight">{education[2].period}</p>
           </div>
 
           <div className="surface-card rounded-xl p-5">
